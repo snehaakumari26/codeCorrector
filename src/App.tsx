@@ -21,6 +21,7 @@ import type {
 import { CodeEditor } from './components/CodeEditor.js';
 import { GuardrailInspector } from './components/GuardrailInspector.js';
 import { LivePreview } from './components/LivePreview.js';
+import { ThemeToggle } from "./components/ThemeToggle";
 
 const DEFAULT_STARTER_CODE: Record<string, string> = {
 python: "print(\"Hello, World!\")\n",
@@ -78,6 +79,7 @@ function FormattedCoachText({ text }: { text: string }) {
   const parts = text.split(/(`[^`\n]+`)/g);
   return (
     <span className="leading-relaxed whitespace-pre-wrap">
+      <div className="fixed top-3 right-3 z-50"><ThemeToggle /></div>
       {parts.map((part, idx) => {
         if (part.startsWith('`') && part.endsWith('`') && part.length >= 2) {
           return (
