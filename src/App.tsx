@@ -85,7 +85,7 @@ function FormattedCoachText({ text }: { text: string }) {
           return (
             <code
               key={idx}
-              className="mx-0.5 rounded bg-stone-100 border border-stone-200 dark:border-stone-800 px-1 py-0.5 text-[12px] font-mono text-stone-800"
+              className="mx-0.5 rounded bg-stone-100 border border-stone-200 dark:border-stone-800 px-1 py-0.5 text-[12px] font-mono text-stone-800 dark:text-white"
             >
               {part.slice(1, -1)}
             </code>
@@ -382,15 +382,15 @@ print(average_positives([-2, -5, -1]))`);
   const hasUnsavedEdit = code !== lastRunCode;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F5F1] dark:bg-stone-950 text-stone-900 dark:text-stone-100">
+    <div className="min-h-screen flex flex-col bg-[#F6F5F1] dark:bg-stone-950 text-stone-900 dark:text-white">
       <header className="border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
           <div className="flex items-baseline gap-2.5 min-w-0">
-            <h1 className="text-[15px] font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+            <h1 className="text-[15px] font-semibold tracking-tight text-stone-900 dark:text-white">
               codeCorrector
             </h1>
             <span className="text-stone-300 hidden sm:inline">/</span>
-            <span className="text-xs text-stone-500 dark:text-stone-400 hidden sm:inline truncate">
+            <span className="text-xs text-stone-500 dark:text-stone-200 hidden sm:inline truncate">
               Multi-Language Debugging Coach (no code rewrites)
             </span>
           </div>
@@ -398,7 +398,7 @@ print(average_positives([-2, -5, -1]))`);
           <button
             type="button"
             onClick={() => setShowKeyModal(true)}
-            className="inline-flex items-center gap-2 text-xs font-medium text-stone-700 hover:text-stone-950 transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-2 text-xs font-medium text-stone-700 dark:text-white hover:text-stone-950 transition-colors cursor-pointer shrink-0"
           >
             <span
               className={`w-2 h-2 rounded-full ${
@@ -423,8 +423,8 @@ print(average_positives([-2, -5, -1]))`);
                 onClick={() => loadPreset(preset.id)}
                 className={`shrink-0 py-2.5 px-3 text-xs border-b-2 transition-colors cursor-pointer ${
                   active
-                    ? 'border-stone-900 text-stone-900 dark:text-stone-100 font-semibold'
-                    : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800'
+                    ? 'border-stone-900 text-stone-900 dark:text-white font-semibold'
+                    : 'border-transparent text-stone-500 dark:text-stone-200 hover:text-stone-800 dark:text-white'
                 }`}
               >
                 <span className="font-mono text-[11px] text-stone-400 mr-1.5">
@@ -439,8 +439,8 @@ print(average_positives([-2, -5, -1]))`);
             onClick={() => loadPreset('custom')}
             className={`shrink-0 py-2.5 px-3 text-xs border-b-2 transition-colors cursor-pointer ${
               selectedPresetId === 'custom'
-                ? 'border-stone-900 text-stone-900 dark:text-stone-100 font-semibold'
-                : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800'
+                ? 'border-stone-900 text-stone-900 dark:text-white font-semibold'
+                : 'border-transparent text-stone-500 dark:text-stone-200 hover:text-stone-800 dark:text-white'
             }`}
           >
             + Custom snippet
@@ -452,9 +452,9 @@ print(average_positives([-2, -5, -1]))`);
         <section className="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-stone-800">
           <div className="px-4 sm:px-5 py-3.5 bg-[#FAF9F5] dark:bg-stone-900 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
-                <span className="font-semibold text-stone-900 dark:text-stone-100">Que:</span>
-                <span className="font-medium text-stone-800">
+              <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-200">
+                <span className="font-semibold text-stone-900 dark:text-white">Que:</span>
+                <span className="font-medium text-stone-800 dark:text-white">
                   {currentPreset ? currentPreset.courseTag : 'Custom snippet'}
                 </span>
                 {currentPreset && (
@@ -474,7 +474,7 @@ print(average_positives([-2, -5, -1]))`);
                   setLanguage(nextLang);
                   setCode(DEFAULT_STARTER_CODE[nextLang] ?? "");
                 }}
-                  className="rounded border border-stone-300 bg-white dark:bg-stone-900 px-2 py-1 text-xs text-stone-800 focus:outline-none focus:border-stone-500"
+                  className="rounded border border-stone-300 bg-white dark:bg-stone-900 px-2 py-1 text-xs text-stone-800 dark:text-white focus:outline-none focus:border-stone-500"
                 >
                   <option value="python">Python 3</option>
                   <option value="javascript">JavaScript (Node)</option>
@@ -487,7 +487,7 @@ print(average_positives([-2, -5, -1]))`);
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1 rounded border border-stone-300 bg-white dark:bg-stone-900 px-2.5 py-1 text-xs text-stone-700 hover:bg-stone-50 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded border border-stone-300 bg-white dark:bg-stone-900 px-2.5 py-1 text-xs text-stone-700 dark:text-white hover:bg-stone-50 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   Reset
@@ -501,19 +501,19 @@ print(average_positives([-2, -5, -1]))`);
                 onChange={(e) => setProblemStatement(e.target.value)}
                 rows={2}
                 placeholder="What is the question or task for your code?"
-                className="w-full rounded border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-stone-500"
+                className="w-full rounded border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-800 dark:text-white focus:outline-none focus:border-stone-500"
               />
             ) : (
-              <p className="text-[13px] font-medium text-stone-800 leading-relaxed">
+              <p className="text-[13px] font-medium text-stone-800 dark:text-white leading-relaxed">
                 <FormattedCoachText text={problemStatement} />
               </p>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-200">
               {currentPreset ? (
                 <div>
                   Expected output:{' '}
-                  <code className="font-mono text-stone-800 bg-stone-100 border border-stone-200 dark:border-stone-800 px-1.5 py-0.5 rounded">
+                  <code className="font-mono text-stone-800 dark:text-white bg-stone-100 border border-stone-200 dark:border-stone-800 px-1.5 py-0.5 rounded">
                     {currentPreset.expectedOutputSummary}
                   </code>
                 </div>
@@ -521,7 +521,7 @@ print(average_positives([-2, -5, -1]))`);
                 <span />
               )}
               {activeRuntime && (
-                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-400">
+                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-200">
                   {activeRuntime.available ? activeRuntime.version : 'runtime missing'} &middot;{' '}
                   {activeRuntime.librariesHint}
                 </span>
@@ -559,7 +559,7 @@ print(average_positives([-2, -5, -1]))`);
                 type="button"
                 onClick={runCodeInSandbox}
                 disabled={isRunning}
-                className="inline-flex items-center gap-1.5 rounded-md border border-stone-300 bg-white dark:bg-stone-900 hover:bg-stone-50 disabled:opacity-50 px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-stone-300 bg-white dark:bg-stone-900 hover:bg-stone-50 disabled:opacity-50 px-3 py-1.5 text-xs font-medium text-stone-700 dark:text-white transition-colors cursor-pointer"
               >
                 Run only
               </button>
@@ -621,7 +621,7 @@ print(average_positives([-2, -5, -1]))`);
                         isDone
                           ? 'text-emerald-700 font-medium'
                           : isCurrent
-                          ? 'text-stone-900 dark:text-stone-100 font-semibold underline decoration-stone-400 underline-offset-4'
+                          ? 'text-stone-900 dark:text-white font-semibold underline decoration-stone-400 underline-offset-4'
                           : 'text-stone-400'
                       }`}
                     >
@@ -646,7 +646,7 @@ print(average_positives([-2, -5, -1]))`);
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
             {messages.length === 0 ? (
               <div className="border border-stone-200 dark:border-stone-800 rounded-lg p-4 bg-[#FAF9F5] dark:bg-stone-900 space-y-3">
-                <p className="text-[13px] text-stone-700 leading-relaxed">
+                <p className="text-[13px] text-stone-700 dark:text-white leading-relaxed">
                   <strong>codeCorrector</strong> inspects your code and traceback privately, then guides you through fixes with questions. I won&apos;t overwrite your file or hand out the answer.
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -664,7 +664,7 @@ print(average_positives([-2, -5, -1]))`);
                   <button
                     type="button"
                     onClick={() => handleHintRequest(1)}
-                    className="rounded-md border border-stone-300 bg-white dark:bg-stone-900 hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors cursor-pointer"
+                    className="rounded-md border border-stone-300 bg-white dark:bg-stone-900 hover:bg-stone-50 px-3 py-1.5 text-xs font-medium text-stone-700 dark:text-white transition-colors cursor-pointer"
                   >
                     Ask for first clue
                   </button>
@@ -676,12 +676,12 @@ print(average_positives([-2, -5, -1]))`);
                   key={msg.id}
                   className={
                     msg.role === 'student'
-                      ? 'rounded-lg bg-[#F3F2EE] px-3.5 py-2.5 text-[13px] text-stone-800'
-                      : 'pl-3 border-l-2 border-stone-300 text-[13px] text-stone-800 space-y-2'
+                      ? 'rounded-lg bg-[#F3F2EE] px-3.5 py-2.5 text-[13px] text-stone-800 dark:text-white'
+                      : 'pl-3 border-l-2 border-stone-300 text-[13px] text-stone-800 dark:text-white space-y-2'
                   }
                 >
-                  <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-stone-400">
-                    <span className="font-semibold text-stone-700">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-stone-500 dark:text-stone-200">
+                    <span className="font-semibold text-stone-700 dark:text-white">
                       {msg.role === 'student'
                         ? 'You'
                         : msg.hintLevel
@@ -702,8 +702,8 @@ print(average_positives([-2, -5, -1]))`);
                   </div>
 
                   {msg.microTracePrompt && msg.role === 'coach' && (
-                    <div className="rounded border border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-stone-900 px-3 py-2 text-xs text-stone-700">
-                      <span className="font-semibold text-stone-900 dark:text-stone-100">Trace check: </span>
+                    <div className="rounded border border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-stone-900 px-3 py-2 text-xs text-stone-700 dark:text-white">
+                      <span className="font-semibold text-stone-900 dark:text-white">Trace check: </span>
                       <FormattedCoachText text={msg.microTracePrompt} />
                     </div>
                   )}
@@ -726,7 +726,7 @@ print(average_positives([-2, -5, -1]))`);
             )}
 
             {isCoaching && (
-              <div className="text-xs text-stone-500 dark:text-stone-400 font-mono">
+              <div className="text-xs text-stone-500 dark:text-stone-200 font-mono">
                 codeCorrector analyzing trace...
               </div>
             )}
@@ -742,7 +742,7 @@ print(average_positives([-2, -5, -1]))`);
           </div>
 
           <div className="border-t border-stone-200 dark:border-stone-800 bg-[#FAF9F5] dark:bg-stone-900 p-3.5 space-y-2.5">
-            <div className="flex items-center gap-2 flex-wrap text-[11px] text-stone-500 dark:text-stone-400">
+            <div className="flex items-center gap-2 flex-wrap text-[11px] text-stone-500 dark:text-stone-200">
               <span>Hints:</span>
               {([1, 2, 3] as const).map((lvl) => (
                 <button
@@ -750,7 +750,7 @@ print(average_positives([-2, -5, -1]))`);
                   type="button"
                   disabled={isCoaching}
                   onClick={() => handleHintRequest(lvl)}
-                  className="rounded border border-stone-300 bg-white dark:bg-stone-900 hover:bg-stone-100 disabled:opacity-50 px-2 py-0.5 text-stone-700 transition-colors cursor-pointer"
+                  className="rounded border border-stone-300 bg-white dark:bg-stone-900 hover:bg-stone-100 disabled:opacity-50 px-2 py-0.5 text-stone-700 dark:text-white transition-colors cursor-pointer"
                 >
                   {lvl === 1 ? '1. Where to look' : lvl === 2 ? '2. Trace values' : '3. Concept'}
                 </button>
@@ -764,7 +764,7 @@ print(average_positives([-2, -5, -1]))`);
                 onChange={(e) => setStudentInput(e.target.value)}
                 placeholder="Write what you notice or ask codeCorrector..."
                 disabled={isCoaching}
-                className="flex-1 rounded-md border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs sm:text-[13px] text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-stone-600"
+                className="flex-1 rounded-md border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs sm:text-[13px] text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-stone-600"
               />
               <button
                 type="submit"
@@ -783,19 +783,19 @@ print(average_positives([-2, -5, -1]))`);
         <div className="fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-[1px] flex items-center justify-center p-4">
           <div className="w-full max-w-md rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-5 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+              <h2 className="text-sm font-semibold text-stone-900 dark:text-white">
                 Gemini API settings for codeCorrector
               </h2>
               <button
                 type="button"
                 onClick={() => setShowKeyModal(false)}
-                className="text-stone-400 hover:text-stone-700 cursor-pointer"
+                className="text-stone-400 hover:text-stone-700 dark:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-stone-600 leading-relaxed">
+            <p className="text-xs text-stone-600 dark:text-stone-100 leading-relaxed">
               {hasServerKey
                 ? 'A server GEMINI_API_KEY is active. You can override it for this browser session below.'
                 : 'Add a Gemini API key to enable live Socratic coaching on any arbitrary code. Kept in memory for this session only.'}
@@ -803,7 +803,7 @@ print(average_positives([-2, -5, -1]))`);
 
             <div className="space-y-3">
               <div>
-                <label className="block text-[11px] font-medium text-stone-600 mb-1">
+                <label className="block text-[11px] font-medium text-stone-600 dark:text-stone-100 mb-1">
                   API Key
                 </label>
                 <input
@@ -811,18 +811,18 @@ print(average_positives([-2, -5, -1]))`);
                   value={apiKeyInput}
                   onChange={(e) => setApiKeyInput(e.target.value)}
                   placeholder={hasServerKey ? 'Using server .env key' : 'AIza...'}
-                  className="w-full rounded border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:border-stone-600"
+                  className="w-full rounded border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-900 dark:text-white focus:outline-none focus:border-stone-600"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-stone-600 mb-1">
+                <label className="block text-[11px] font-medium text-stone-600 dark:text-stone-100 mb-1">
                   Model
                 </label>
                 <select
                   value={selectedModel}
                   onChange={(e) => setSelectedModel(e.target.value)}
-                  className="w-full rounded border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:border-stone-600"
+                  className="w-full rounded border border-stone-300 bg-white dark:bg-stone-900 px-3 py-2 text-xs text-stone-900 dark:text-white focus:outline-none focus:border-stone-600"
                 >
                   <option value="gemini-2.5-flash">gemini-2.5-flash</option>
                   <option value="gemini-2.5-pro">gemini-2.5-pro</option>
@@ -835,7 +835,7 @@ print(average_positives([-2, -5, -1]))`);
                 <button
                   type="button"
                   onClick={() => setApiKeyInput('')}
-                  className="rounded border border-stone-300 px-3 py-1.5 text-xs text-stone-700 hover:bg-stone-50 cursor-pointer"
+                  className="rounded border border-stone-300 px-3 py-1.5 text-xs text-stone-700 dark:text-white hover:bg-stone-50 cursor-pointer"
                 >
                   Clear
                 </button>

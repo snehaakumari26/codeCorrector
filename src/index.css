@@ -28,3 +28,7 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(120, 113, 108, 0.48);
 }
+
+.dark body, .dark header, .dark main, .dark section, .dark input, .dark select, .dark textarea {
+  color: #ffffff;
+}
