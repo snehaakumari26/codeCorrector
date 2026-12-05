@@ -68,6 +68,25 @@ export interface RuntimeCapability {
   librariesHint: string;
 }
 
+
+export interface TestCase {
+  id: string;
+  label: string;
+  kind: 'sample' | 'edge';
+  runnerCode: string;
+  expectedOutput: string;
+}
+
+export interface TestCaseResult {
+  id: string;
+  label: string;
+  kind: 'sample' | 'edge';
+  passed: boolean;
+  expectedOutput: string;
+  actualOutput: string;
+  stderr?: string;
+}
+
 export interface MoocPreset {
   id: string;
   title: string;
@@ -78,6 +97,7 @@ export interface MoocPreset {
   brokenCode: string;
   initialErrorLog: string;
   expectedOutputSummary: string;
+  testCases?: TestCase[];
   /** Optional HTML wrapper used when previewing CSS-only exercises */
   previewHtml?: string;
   /** Used in Guided Demo mode when no Gemini API key is configured */

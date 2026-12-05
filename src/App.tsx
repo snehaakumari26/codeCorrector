@@ -15,6 +15,8 @@ import type {
   GuardrailAuditEntry,
   InternalDiagnosis,
   RunCodeResult,
+  TestCase,
+  TestCaseResult,
   RuntimeCapability,
   SupportedLanguage,
 } from '../shared/types.js';
@@ -381,6 +383,72 @@ print(average_positives([-2, -5, -1]))`);
   const currentPreset = MOOC_PRESETS.find((p) => p.id === selectedPresetId);
   const hasUnsavedEdit = code !== lastRunCode;
 
+  const [testCases, setTestCases] = useState<TestCase[]>([]);
+  const [testResults, setTestResults] = useState<Record<string, TestCaseResult>>({});
+  const [isGeneratingTests, setIsGeneratingTests] = useState(false);
+  const [isRunningTests, setIsRunningTests] = useState(false);
+  const [testSuiteSource, setTestSuiteSource] = useState<'ai' | 'fallback' | null>(null);
+
+  const handleGenerateTestCases = async () => {
+    if (!code.trim()) return;
+    setIsGeneratingTests(true);
+    setCoachError(null);
+    try {
+      const res = await fetch('/api/testcases', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ language, problemStatement, expectedOutputSummary: currentPreset?.expectedOutputSummary || '', code }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to generate test cases');
+      setTestCases(Array.isArray(data.testCases) ? data.testCases : []);
+      setTestResults({});
+      setTestSuiteSource(data.source === 'ai' ? 'ai' : 'fallback');
+    } catch (err) {
+      setCoachError(err instanceof Error ? err.message : 'Failed to generate test cases');
+    } finally {
+      setIsGeneratingTests(false);
+    }
+  };
+
+  const runTestCasesBatch = async () => {
+    if (testCases.length === 0) return;
+    setIsRunningTests(true);
+    setCoachError(null);
+    const nextResults: Record<string, TestCaseResult> = {};
+    try {
+      for (const tc of testCases) {
+        const res = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ language, code: tc.runnerCode }),
+        });
+        const data = (await res.json()) as RunCodeResult & { error?: string };
+        const actual = (data.stdout || '').trim();
+        const expected = (tc.expectedOutput || '').trim();
+        const passed =
+          res.ok &&
+          !data.timedOut &&
+          !data.compileError &&
+          (data.exitCode === 0 || data.exitCode === null) &&
+          (expected.length === 0 ? actual.length > 0 : actual === expected || actual.includes(expected));
+        nextResults[tc.id] = {
+          id: tc.id,
+          label: tc.label,
+          kind: tc.kind,
+          passed,
+          expectedOutput: expected,
+          actualOutput: actual || (data.stderr ? data.stderr.trim() : '(no output)'),
+          stderr: data.stderr || undefined,
+        };
+      }
+      setTestResults(nextResults);
+    } catch (err) {
+      setCoachError(err instanceof Error ? err.message : 'Failed to run test cases');
+    } finally {
+      setIsRunningTests(false);
+    }
+  };
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F5F1] dark:bg-stone-950 text-stone-900 dark:text-white">
       <header className="border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900">
@@ -606,7 +674,55 @@ print(average_positives([-2, -5, -1]))`);
               className="flex-1 w-full resize-none bg-transparent p-4 font-mono text-xs leading-5 text-zinc-200 focus:outline-none"
             />
           </div>
-        </section>
+                  <div className="px-4 sm:px-5 py-3 border-t border-stone-200 dark:border-stone-700 bg-[#FAF9F5] dark:bg-stone-900 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-semibold text-stone-900 dark:text-white">Test Cases (Sample &amp; Edge)</span>
+                {testSuiteSource && (
+                  <span className="text-[11px] px-2 py-0.5 rounded border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200">
+                    {testSuiteSource === 'ai' ? 'AI Generated' : 'LeetCode Edge Fallback'}
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={handleGenerateTestCases} disabled={isGeneratingTests || isRunningTests} className="rounded-md border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-800 hover:bg-stone-100 dark:hover:bg-stone-700 disabled:opacity-50 px-2.5 py-1 text-xs font-medium text-stone-800 dark:text-white cursor-pointer">
+                  {isGeneratingTests ? 'Generating...' : 'Generate Test Cases'}
+                </button>
+                <button type="button" onClick={runTestCasesBatch} disabled={testCases.length === 0 || isRunningTests || isGeneratingTests} className="rounded-md border border-stone-800 dark:border-stone-500 bg-stone-900 dark:bg-stone-700 hover:bg-stone-800 dark:hover:bg-stone-600 disabled:opacity-50 px-2.5 py-1 text-xs font-medium text-white cursor-pointer">
+                  {isRunningTests ? 'Running Tests...' : `Run Test Cases (${testCases.length})`}
+                </button>
+              </div>
+            </div>
+            {testCases.length === 0 ? (
+              <p className="text-xs text-stone-600 dark:text-stone-300">Click &ldquo;Generate Test Cases&rdquo; to create sample and edge test cases for this question, then run them against your code.</p>
+            ) : (
+              <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
+                {testCases.map((tc) => {
+                  const resItem = testResults[tc.id];
+                  return (
+                    <div key={tc.id} className="rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 px-3 py-2 text-xs text-stone-900 dark:text-white flex flex-col gap-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-medium">{tc.label} <span className="text-[11px] text-stone-500 dark:text-stone-300">({tc.kind})</span></span>
+                        {resItem ? (
+                          <span className={resItem.passed ? 'px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-900 dark:text-emerald-100' : 'px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-100 text-rose-900 dark:bg-rose-900 dark:text-rose-100'}>
+                            {resItem.passed ? 'PASS' : 'FAIL'}
+                          </span>
+                        ) : (
+                          <span className="text-[11px] text-stone-500 dark:text-stone-300">Ready</span>
+                        )}
+                      </div>
+                      {resItem && (
+                        <div className="text-[11px] text-stone-700 dark:text-stone-200 space-y-0.5 break-all">
+                          <div>Expected: <span className="font-mono">{resItem.expectedOutput}</span></div>
+                          <div>Actual: <span className="font-mono">{resItem.actualOutput}</span></div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div></section>
 
         <section className="lg:col-span-5 flex flex-col bg-white dark:bg-stone-900 min-h-[520px]">
           <div className="px-4 py-2.5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2 flex-wrap">

@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { MOOC_PRESETS } from '../shared/presets.js';
 import type { CoachSessionRequest, SupportedLanguage } from '../shared/types.js';
 import { runCoachTurn } from './coachAgent.js';
+import { generateTestCasesForProblem } from './testCaseGenerator.js';
 import { executeStudentCode, getRuntimeCapabilities } from './codeRunner.js';
 
 const VALID_LANGUAGES = new Set<SupportedLanguage>([
@@ -70,6 +71,42 @@ app.post('/api/run', async (req, res) => {
     res.json(result);
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Execution error';
+    res.status(500).json({ error: message });
+  }
+});
+
+
+app.post('/api/testcases', async (req, res) => {
+  const { language, problemStatement, expectedOutputSummary, code, apiKey, model } = req.body as {
+    language?: SupportedLanguage;
+    problemStatement?: string;
+    expectedOutputSummary?: string;
+    code?: string;
+    apiKey?: string;
+    model?: string;
+  };
+
+  if (!language || !VALID_LANGUAGES.has(language)) {
+    res.status(400).json({ error: 'Unsupported language.' });
+    return;
+  }
+  if (typeof code !== 'string' || !code.trim()) {
+    res.status(400).json({ error: 'Code cannot be empty.' });
+    return;
+  }
+
+  try {
+    const generated = await generateTestCasesForProblem({
+      language,
+      problemStatement: problemStatement || '',
+      expectedOutputSummary: expectedOutputSummary || '',
+      code,
+      apiKey,
+      model,
+    });
+    res.json(generated);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to generate test cases';
     res.status(500).json({ error: message });
   }
 });
