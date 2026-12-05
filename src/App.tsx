@@ -811,7 +811,7 @@ print(average_positives([-2, -5, -1]))`);
                   key={msg.id}
                   className={
                     msg.role === 'student'
-                      ? 'rounded-lg bg-[#F3F2EE] px-3.5 py-2.5 text-[13px] text-stone-800 dark:text-white'
+                      ? 'rounded-lg bg-[#F3F2EE] dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3.5 py-2.5 text-[13px] text-stone-800 dark:text-white'
                       : 'pl-3 border-l-2 border-stone-300 text-[13px] text-stone-800 dark:text-white space-y-2'
                   }
                 >
