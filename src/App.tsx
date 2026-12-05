@@ -270,6 +270,8 @@ print(average_positives([-2, -5, -1]))`);
     hintLevel?: 1 | 2 | 3;
     recordStudentBubble?: boolean;
   }) => {
+    // auto-starter for coach
+    const effectiveCode = code.trim() ? code : ensureStarterCode();
     setIsCoaching(true);
     setCoachError(null);
 
@@ -299,7 +301,7 @@ print(average_positives([-2, -5, -1]))`);
           presetId: selectedPresetId === 'custom' ? undefined : selectedPresetId,
           language,
           problemStatement,
-          code,
+          code: effectiveCode,
           previousCode: lastCoachedCode,
           errorLog: options.latestErrorLog ?? errorLog,
           studentMessage: options.studentText,
@@ -389,8 +391,25 @@ print(average_positives([-2, -5, -1]))`);
   const [isRunningTests, setIsRunningTests] = useState(false);
   const [testSuiteSource, setTestSuiteSource] = useState<'ai' | 'fallback' | null>(null);
 
+  
+  const ensureStarterCode = () => {
+    if (code.trim()) return code;
+    const fallbackStarter =
+      language === 'python'
+        ? 'def solve(nums, target=0):\n    # Write your solution here\n    return []\n\nprint(solve([2, 7, 11, 15], 9))\n'
+        : language === 'javascript'
+        ? 'function solve(nums, target = 0) {\n  // Write your solution here\n  return [];\n}\nconsole.log(solve([2, 7, 11, 15], 9));\n'
+        : code;
+    if (fallbackStarter && fallbackStarter.trim()) {
+      setCode(fallbackStarter);
+      return fallbackStarter;
+    }
+    return code;
+  };
+
   const handleGenerateTestCases = async () => {
-    if (!code.trim()) return;
+    const activeCode = ensureStarterCode();
+    if (!activeCode.trim()) return;
     setIsGeneratingTests(true);
     setCoachError(null);
     try {
